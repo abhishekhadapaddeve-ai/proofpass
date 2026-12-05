@@ -1,0 +1,1 @@
+import {Router} from 'express';import auth from '../middleware/authMiddleware.js';import {history} from '../controllers/auditController.js';const r=Router();r.get('/history',auth,history);export default r;

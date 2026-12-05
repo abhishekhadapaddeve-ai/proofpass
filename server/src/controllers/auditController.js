@@ -1,0 +1,2 @@
+import Audit from '../models/AuditLog.js';
+export async function history(req,res){const page=Math.max(1,Number(req.query.page)||1),limit=Math.min(100,Math.max(1,Number(req.query.limit)||25));const filter=req.user.role==='holder'?{actor:req.user._id}:{actor:req.user._id};const [items,total]=await Promise.all([Audit.find(filter).sort({createdAt:-1}).skip((page-1)*limit).limit(limit).lean(),Audit.countDocuments(filter)]);res.json({items,page,limit,total})}

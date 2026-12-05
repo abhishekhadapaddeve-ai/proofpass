@@ -1,0 +1,1 @@
+import {Router} from 'express';import auth from '../middleware/authMiddleware.js';import {profile} from '../controllers/userController.js';const r=Router();r.get('/profile',auth,(req,res)=>res.json({user:{id:req.user.id,fullName:req.user.fullName,email:req.user.email,role:req.user.role,organization:req.user.organization}}));r.put('/profile',auth,profile);export default r;

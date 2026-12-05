@@ -1,0 +1,1 @@
+export default (err,req,res,next)=>{console.error(err); if(res.headersSent)return next(err); const status=err.status|| (err.name==='ValidationError'||err.name==='ZodError'?400:500);res.status(status).json({message:status>=500?'An unexpected server error occurred':err.message});};

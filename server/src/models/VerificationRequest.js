@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({verifier:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},holder:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},credential:{type:mongoose.Schema.Types.ObjectId,ref:'Credential',required:true},requestedClaims:[String],approvedClaims:[String],purpose:{type:String,trim:true,maxlength:500},expiresAt:Date,status:{type:String,enum:['pending','approved','rejected','verified'],default:'pending',index:true},approvedAt:Date,verifiedAt:Date,result:mongoose.Schema.Types.Mixed},{timestamps:true});
+export default mongoose.model('VerificationRequest',schema);

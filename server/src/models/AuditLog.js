@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({actor:{type:mongoose.Schema.Types.ObjectId,ref:'User',index:true},action:{type:String,required:true,index:true},resourceType:String,resourceId:String,metadata:mongoose.Schema.Types.Mixed,ip:String},{timestamps:{createdAt:true,updatedAt:false}});
+export default mongoose.model('AuditLog',schema);

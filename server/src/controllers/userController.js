@@ -1,0 +1,2 @@
+import {z} from 'zod';
+export async function profile(req,res,next){try{const v=z.object({fullName:z.string().trim().min(2).max(120).optional(),organization:z.string().trim().max(160).optional()}).parse(req.body);Object.assign(req.user,v);await req.user.save();res.json({user:{id:req.user.id,fullName:req.user.fullName,email:req.user.email,role:req.user.role,organization:req.user.organization}})}catch(e){next(e)}}
